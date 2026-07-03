@@ -16,14 +16,14 @@ Batch screenshot tool for AI Coding Plan pricing pages from major Chinese cloud/
 
 | Platform | URL | Interaction | Notes |
 |----------|-----|-------------|-------|
-| Volcengine (火山方舟) | https://console.volcengine.com/ark/region:ark+cn-beijing/codingPlan | Direct screenshot | |
-| Zhipu GLM (智谱) | https://open.bigmodel.cn/pricing/coding | Direct screenshot | |
+| Volcengine (火山方舟) | https://www.volcengine.com/activity/codingplan | Direct screenshot | |
+| Zhipu GLM (智谱) | https://docs.bigmodel.cn/cn/coding-plan/overview | Direct screenshot | Extended wait + retry on failure |
 | Kimi | https://www.kimi.com/membership/pricing | Click "连续包月" tab | |
 | MiMo | https://platform.xiaomimimo.com/token-plan | Click "连续包月" tab | |
 | MiniMax | https://platform.minimaxi.com/subscribe/token-plan?tab=individual__monthly | Scroll + large viewport | Internal scroll container |
 | JD Cloud (京东云) | https://joybuilder-console.jdcloud.com/system/subscribe/list?tab=codingPlan | Login required | Degrades to web search |
 | Tencent Cloud (腾讯云) | https://console.cloud.tencent.com/tokenhub/codingplan | Login required | Degrades to web search |
-| iFlytek Xingchen (讯飞星辰) | https://maas.xfyun.cn/packageSubscription?tab=month | Login required | Degrades to web search |
+| iFlytek Xingchen (讯飞星辰) | https://www.xfyun.cn/doc/spark/CodingPlan.html | Direct screenshot | Documentation page, no login needed |
 | Alibaba Cloud Bailian (阿里云百炼) | https://www.aliyun.com/benefit/scene/codingplan | Login required | Degrades to web search |
 
 ### Documentation URLs for Login-Required Platforms
@@ -36,7 +36,6 @@ For platforms that require login, you can access pricing details from these publ
 | JD Cloud | https://docs.jdcloud.com/cn/jdaip/PackageOverview | Package details |
 | Tencent Cloud | https://cloud.tencent.com/document/product/1823/130092 | Coding Plan overview |
 | Tencent Cloud | https://cloud.tencent.com/document/product/1823/130103 | Package details |
-| iFlytek Xingchen | https://www.xfyun.cn/doc/spark/CodingPlan.html | Coding Plan documentation |
 
 ## 🚀 Quick Start
 
@@ -82,6 +81,18 @@ Available search platform keys: `jdcloud`, `tencent`, `xfyun`, `aliyun`
 - Pricing summary (search mode): `{timestamp}_pricing_summary.md`
 
 ## 🔧 Technical Details
+
+### Windows Encoding Compatibility
+
+The script automatically sets `PYTHONIOENCODING=utf-8` and reconfigures stdout/stderr encoding to ensure Chinese characters and emoji display correctly on Windows.
+
+### Page Load Retry Mechanism
+
+For pages that may load unstably (e.g., Zhipu), a retry count can be configured:
+- Default: 0 retries (no retry)
+- Configurable via the `retry` parameter per platform
+- Screenshots smaller than 10KB are treated as failed loads and trigger a retry
+- 2-second delay between retries
 
 ### Internal Scroll Container Handling
 

@@ -16,14 +16,14 @@
 
 | 平台 | URL | 交互方式 | 备注 |
 |------|-----|---------|------|
-| 火山方舟 | https://console.volcengine.com/ark/region:ark+cn-beijing/codingPlan | 直接截图 | |
-| 智谱 GLM | https://open.bigmodel.cn/pricing/coding | 直接截图 | |
+| 火山方舟 | https://www.volcengine.com/activity/codingplan | 直接截图 | |
+| 智谱 GLM | https://docs.bigmodel.cn/cn/coding-plan/overview | 直接截图 | 增加等待时间，支持重试 |
 | Kimi | https://www.kimi.com/membership/pricing | 点击"连续包月"标签 | |
 | MiMo | https://platform.xiaomimimo.com/token-plan | 点击"连续包月"标签 | |
 | MiniMax | https://platform.minimaxi.com/subscribe/token-plan?tab=individual__monthly | 滚动加载 + 大视口 | 内部滚动容器 |
 | 京东云 | https://joybuilder-console.jdcloud.com/system/subscribe/list?tab=codingPlan | 需登录 | 降级搜索 |
 | 腾讯云 | https://console.cloud.tencent.com/tokenhub/codingplan | 需登录 | 降级搜索 |
-| 讯飞星辰 | https://maas.xfyun.cn/packageSubscription?tab=month | 需登录 | 降级搜索 |
+| 讯飞星辰 | https://www.xfyun.cn/doc/spark/CodingPlan.html | 直接截图 | 文档页面，无需登录 |
 | 阿里云百炼 | https://www.aliyun.com/benefit/scene/codingplan | 需登录 | 降级搜索 |
 
 ### 需登录平台的文档 URL（用于获取详细定价信息）
@@ -36,7 +36,6 @@
 | 京东云 | https://docs.jdcloud.com/cn/jdaip/PackageOverview | 套餐详情 |
 | 腾讯云 | https://cloud.tencent.com/document/product/1823/130092 | Coding Plan 概述 |
 | 腾讯云 | https://cloud.tencent.com/document/product/1823/130103 | 套餐详情 |
-| 讯飞星辰 | https://www.xfyun.cn/doc/spark/CodingPlan.html | Coding Plan 文档 |
 
 ## 🚀 快速开始
 
@@ -82,6 +81,18 @@ python scripts/search_pricing.py --platforms jdcloud,tencent,xfyun --output ./ou
 - 定价汇总（搜索模式）：`{timestamp}_pricing_summary.md`
 
 ## 🔧 技术细节
+
+### Windows 编码兼容
+
+脚本自动设置 `PYTHONIOENCODING=utf-8` 环境变量，并重新配置 stdout/stderr 编码，确保在 Windows 下正常显示中文和 emoji 字符。
+
+### 页面加载重试机制
+
+对于可能加载不稳定的页面（如智谱），支持配置重试次数：
+- 默认重试 0 次（不重试）
+- 可通过 `retry` 参数配置最大重试次数
+- 重试前会检查截图文件大小，过小（<10KB）视为加载失败
+- 重试间隔 2 秒
 
 ### 内部滚动容器处理
 

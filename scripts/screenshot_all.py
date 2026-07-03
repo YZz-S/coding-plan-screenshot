@@ -5,12 +5,23 @@ Coding Plan 定价页面批量截图工具
   python screenshot_all.py --output ./screenshots
   python screenshot_all.py --platform kimi --output ./screenshots
   python screenshot_all.py --platform volcengine,zhipu,minimax --output ./screenshots
+  
+注意: Windows 下需要设置 PYTHONIOENCODING=utf-8 以支持中文和 emoji 输出
 """
 import argparse
 import os
 import sys
 import time
 from datetime import datetime
+
+# 设置 UTF-8 编码（Windows 兼容）
+if sys.platform == "win32":
+    os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 try:
     from playwright.sync_api import sync_playwright
@@ -23,15 +34,16 @@ except ImportError:
 PLATFORMS = {
     "volcengine": {
         "name": "火山方舟",
-        "url": "https://console.volcengine.com/ark/region:ark+cn-beijing/codingPlan",
+        "url": "https://www.volcengine.com/activity/codingplan",
         "wait": 5,
         "actions": [],  # 无需交互
     },
     "zhipu": {
         "name": "智谱",
-        "url": "https://open.bigmodel.cn/pricing/coding",
-        "wait": 4,
+        "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+        "wait": 8,  # 增加等待时间，防止页面加载不完全
         "actions": [],
+        "retry": 2,  # 失败时重试 2 次
     },
     "kimi": {
         "name": "Kimi",
@@ -75,10 +87,10 @@ PLATFORMS = {
     },
     "xfyun": {
         "name": "讯飞星辰",
-        "url": "https://maas.xfyun.cn/packageSubscription?tab=month",
+        "url": "https://www.xfyun.cn/doc/spark/CodingPlan.html",
         "wait": 5,
         "actions": [],
-        "needs_login": True,
+        "needs_login": False,  # 文档页面不需要登录
     },
     "aliyun": {
         "name": "阿里云百炼",
@@ -171,35 +183,56 @@ def screenshot_platform(context, platform_key, config, output_dir, timestamp):
     actions = config.get("actions", [])
     use_full_page = config.get("use_full_page", True)
     needs_login = config.get("needs_login", False)
+    max_retries = config.get("retry", 0)
 
     print(f"[{name}] 打开 {url}", flush=True)
-    page = context.new_page()
-    try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        time.sleep(wait_time)
+    
+    for attempt in range(max_retries + 1):
+        if attempt > 0:
+            print(f"  🔄 重试第 {attempt} 次...", flush=True)
+            time.sleep(2)  # 重试前等待 2 秒
+        
+        page = context.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            time.sleep(wait_time)
 
-        # 检测登录
-        if needs_login and detect_login(page):
-            print(f"  ⚠️ {name} 需要登录，跳过截图", flush=True)
-            return {"platform": platform_key, "name": name, "status": "needs_login"}
+            # 检测登录
+            if needs_login and detect_login(page):
+                print(f"  ⚠️ {name} 需要登录，跳过截图", flush=True)
+                return {"platform": platform_key, "name": name, "status": "needs_login"}
 
-        # 执行交互动作
-        for action in actions:
-            execute_action(page, action)
+            # 执行交互动作
+            for action in actions:
+                execute_action(page, action)
 
-        # 截图
-        filename = f"{timestamp}_{name}.png"
-        filepath = os.path.join(output_dir, filename)
-        page.screenshot(path=filepath, full_page=use_full_page, timeout=120000)
-        size_kb = os.path.getsize(filepath) // 1024
-        print(f"  ✅ {filename} ({size_kb}KB)", flush=True)
-        return {"platform": platform_key, "name": name, "status": "ok", "file": filename, "size_kb": size_kb}
+            # 截图
+            filename = f"{timestamp}_{name}.png"
+            filepath = os.path.join(output_dir, filename)
+            page.screenshot(path=filepath, full_page=use_full_page, timeout=120000)
+            size_kb = os.path.getsize(filepath) // 1024
+            
+            # 检查截图文件大小，如果太小可能是空白页面
+            if size_kb < 10 and attempt < max_retries:
+                print(f"  ⚠️ 截图文件过小 ({size_kb}KB)，可能是空白页面", flush=True)
+                page.close()
+                continue
+            
+            print(f"  ✅ {filename} ({size_kb}KB)", flush=True)
+            return {"platform": platform_key, "name": name, "status": "ok", "file": filename, "size_kb": size_kb}
 
-    except Exception as e:
-        print(f"  ❌ 失败: {e}", flush=True)
-        return {"platform": platform_key, "name": name, "status": "error", "error": str(e)}
-    finally:
-        page.close()
+        except Exception as e:
+            if attempt < max_retries:
+                print(f"  ⚠️ 截图失败: {e}", flush=True)
+                page.close()
+                continue
+            else:
+                print(f"  ❌ 失败: {e}", flush=True)
+                return {"platform": platform_key, "name": name, "status": "error", "error": str(e)}
+        finally:
+            page.close()
+    
+    return {"platform": platform_key, "name": name, "status": "error", "error": "重试次数已用完"}
 
 
 def main():
