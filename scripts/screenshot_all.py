@@ -94,10 +94,10 @@ PLATFORMS = {
     },
     "aliyun": {
         "name": "阿里云百炼",
-        "url": "https://www.aliyun.com/benefit/scene/codingplan",
+        "url": "https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=3005961",
         "wait": 5,
         "actions": [],
-        "needs_login": True,
+        "needs_login": False,  # 文档页面，无需登录
     },
 }
 

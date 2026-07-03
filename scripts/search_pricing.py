@@ -57,7 +57,7 @@ PLATFORM_CONFIG = {
     "aliyun": {
         "name": "阿里云百炼",
         "doc_urls": [
-            "https://help.aliyun.com/zh/model-studio/getting-started/models",
+            "https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=3005961",
         ],
         "search_queries": [
             "阿里云百炼 Coding Plan 定价 套餐 额度 2026",

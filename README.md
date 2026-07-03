@@ -24,11 +24,11 @@ Batch screenshot tool for AI Coding Plan pricing pages from major Chinese cloud/
 | JD Cloud (京东云) | https://joybuilder-console.jdcloud.com/system/subscribe/list?tab=codingPlan | Login required | Degrades to web search |
 | Tencent Cloud (腾讯云) | https://console.cloud.tencent.com/tokenhub/codingplan | Login required | Degrades to web search |
 | iFlytek Xingchen (讯飞星辰) | https://www.xfyun.cn/doc/spark/CodingPlan.html | Direct screenshot | Documentation page, no login needed |
-| Alibaba Cloud Bailian (阿里云百炼) | https://www.aliyun.com/benefit/scene/codingplan | Login required | Degrades to web search |
+| Alibaba Cloud Bailian (阿里云百炼) | https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=3005961 | Direct screenshot | Documentation page, no login needed |
 
 ### Documentation URLs for Login-Required Platforms
 
-For platforms that require login, you can access pricing details from these public documentation pages:
+JD Cloud and Tencent Cloud require login to view pricing pages. You can access pricing details from these public documentation pages:
 
 | Platform | Documentation URL | Description |
 |----------|-------------------|-------------|

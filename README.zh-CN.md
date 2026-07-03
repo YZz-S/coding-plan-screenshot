@@ -24,11 +24,11 @@
 | 京东云 | https://joybuilder-console.jdcloud.com/system/subscribe/list?tab=codingPlan | 需登录 | 降级搜索 |
 | 腾讯云 | https://console.cloud.tencent.com/tokenhub/codingplan | 需登录 | 降级搜索 |
 | 讯飞星辰 | https://www.xfyun.cn/doc/spark/CodingPlan.html | 直接截图 | 文档页面，无需登录 |
-| 阿里云百炼 | https://www.aliyun.com/benefit/scene/codingplan | 需登录 | 降级搜索 |
+| 阿里云百炼 | https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=3005961 | 直接截图 | 文档页面，无需登录 |
 
 ### 需登录平台的文档 URL（用于获取详细定价信息）
 
-以下平台需要登录才能查看定价页面，但可通过公开文档获取定价详情：
+京东云和腾讯云需要登录才能查看定价页面，可通过以下公开文档获取定价详情：
 
 | 平台 | 文档 URL | 说明 |
 |------|---------|------|
